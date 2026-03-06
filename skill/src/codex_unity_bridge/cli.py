@@ -614,6 +614,9 @@ def get_skill_source_dir() -> Optional[Path]:
 
 def get_codex_skills_dir() -> Path:
     """Get the Codex skills directory path."""
+    codex_home = os.environ.get("CODEX_HOME")
+    if codex_home:
+        return Path(codex_home).expanduser() / "skills"
     return Path.home() / ".codex" / "skills"
 
 

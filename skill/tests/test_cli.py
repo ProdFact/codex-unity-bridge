@@ -1675,10 +1675,28 @@ class TestSkillManagement:
         skills_dir = get_codex_skills_dir()
         assert skills_dir == Path.home() / ".codex" / "skills"
 
+    def test_get_codex_skills_dir_uses_codex_home_when_set(self, tmp_path):
+        """get_codex_skills_dir should honor CODEX_HOME when it is set"""
+        codex_home = tmp_path / "custom-codex-home"
+
+        with patch.dict("os.environ", {"CODEX_HOME": str(codex_home)}, clear=False):
+            skills_dir = get_codex_skills_dir()
+
+        assert skills_dir == codex_home / "skills"
+
     def test_get_skill_target_dir(self):
         """get_skill_target_dir should return ~/.codex/skills/unity-bridge"""
         target_dir = get_skill_target_dir()
         assert target_dir == Path.home() / ".codex" / "skills" / "unity-bridge"
+
+    def test_get_skill_target_dir_uses_codex_home_when_set(self, tmp_path):
+        """get_skill_target_dir should derive from CODEX_HOME when it is set"""
+        codex_home = tmp_path / "custom-codex-home"
+
+        with patch.dict("os.environ", {"CODEX_HOME": str(codex_home)}, clear=False):
+            target_dir = get_skill_target_dir()
+
+        assert target_dir == codex_home / "skills" / "unity-bridge"
 
     def test_install_skill_creates_symlink(self, tmp_path, capsys):
         """install_skill should create a symlink or copy to the skill directory"""
