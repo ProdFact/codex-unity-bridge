@@ -1,7 +1,7 @@
 using System;
-using MXR.ClaudeBridge.Models;
+using ProdFact.CodexBridge.Models;
 
-namespace MXR.ClaudeBridge.Commands {
+namespace ProdFact.CodexBridge.Commands {
     public interface ICommand {
         void Execute(CommandRequest request, Action<CommandResponse> onProgress, Action<CommandResponse> onComplete);
     }

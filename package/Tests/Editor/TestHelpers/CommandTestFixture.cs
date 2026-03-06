@@ -1,8 +1,8 @@
-using MXR.ClaudeBridge.Models;
+using ProdFact.CodexBridge.Models;
 using NUnit.Framework;
 using System;
 
-namespace MXR.ClaudeBridge.Tests {
+namespace ProdFact.CodexBridge.Tests {
     /// <summary>
     /// Base test fixture for all command tests.
     /// Provides common test infrastructure including response capture and request builders.

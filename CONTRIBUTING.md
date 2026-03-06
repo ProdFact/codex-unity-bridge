@@ -1,6 +1,6 @@
-# Contributing to Claude Unity Bridge
+# Contributing to Codex Unity Bridge
 
-Welcome! We appreciate your interest in contributing to the Claude Unity Bridge. This guide will help you get started.
+Welcome! We appreciate your interest in contributing to the Codex Unity Bridge. This guide will help you get started.
 
 ## How to Contribute
 
@@ -13,13 +13,14 @@ Welcome! We appreciate your interest in contributing to the Claude Unity Bridge.
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-fork/claude-unity-bridge.git
-   cd claude-unity-bridge
+   git clone https://github.com/your-fork/codex-unity-bridge.git
+   cd codex-unity-bridge
    ```
 
 2. **Install Python dependencies**
    ```bash
-   pip install pytest
+   cd skill
+   pip install -e ".[dev]"
    ```
 
 3. **Open Unity project** (for testing Unity components)
@@ -32,7 +33,7 @@ All contributions must pass existing tests. Before submitting a PR:
 ### Python Skill Tests (CI)
 ```bash
 cd skill
-pytest tests/ -v
+pytest tests/test_cli.py -v
 ```
 These run automatically in CI on all PRs.
 

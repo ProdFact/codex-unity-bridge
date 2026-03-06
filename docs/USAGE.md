@@ -1,18 +1,34 @@
 # Usage
 
-## How It Works
+## Runtime Protocol
 
-ClaudeBridge uses a file-based protocol for communication:
+Codex Unity Bridge uses a file-based protocol rooted at `.codex-unity-bridge/` in the Unity project.
 
-1. **Command File**: Claude Code writes commands to `.unity-bridge/command.json`
-2. **Processing**: Unity Editor polls for commands and executes them
-3. **Response File**: Results are written to `.unity-bridge/response-{id}.json`
+Files:
 
-This approach enables multi-project support - each Unity project has its own `.unity-bridge/` directory, allowing multiple agents to work on different projects simultaneously.
+- command file: `.codex-unity-bridge/command.json`
+- response files: `.codex-unity-bridge/response-{id}.json`
 
-## Commands
+The Python CLI writes commands, the Unity package polls for them, and Unity writes structured JSON responses back.
 
-### Run Tests
+## CLI Examples
+
+```bash
+codex-unity-bridge run-tests --mode EditMode
+codex-unity-bridge run-tests --mode PlayMode --filter "Gameplay"
+codex-unity-bridge compile
+codex-unity-bridge refresh
+codex-unity-bridge get-status
+codex-unity-bridge get-console-logs --limit 20 --filter Error
+codex-unity-bridge play
+codex-unity-bridge pause
+codex-unity-bridge step
+codex-unity-bridge health-check
+```
+
+## Command Shape
+
+Example command file:
 
 ```json
 {
@@ -20,105 +36,62 @@ This approach enables multi-project support - each Unity project has its own `.u
   "action": "run-tests",
   "params": {
     "testMode": "EditMode",
-    "filter": "MXR.Tests"
+    "filter": "Gameplay"
   }
 }
 ```
 
-**Parameters:**
-- `testMode` - `"EditMode"` or `"PlayMode"`
-- `filter` (optional) - Test filter pattern
-
-### Compile Scripts
-
-```json
-{
-  "id": "compile-001",
-  "action": "compile",
-  "params": {}
-}
-```
-
-### Refresh Assets
-
-```json
-{
-  "id": "refresh-001",
-  "action": "refresh",
-  "params": {}
-}
-```
-
-### Get Editor Status
-
-```json
-{
-  "id": "status-001",
-  "action": "get-status",
-  "params": {}
-}
-```
-
-### Get Console Logs
-
-```json
-{
-  "id": "logs-001",
-  "action": "get-console-logs",
-  "params": {
-    "limit": 20,
-    "filter": "Error"
-  }
-}
-```
-
-**Parameters:**
-- `limit` (optional) - Maximum number of logs to retrieve (default: 50)
-- `filter` (optional) - Filter by log type: `"Log"`, `"Warning"`, or `"Error"`
-
-## Response Format
-
-All commands return a response in this format:
+Example response:
 
 ```json
 {
   "id": "test-001",
-  "status": "success",
   "action": "run-tests",
+  "status": "success",
   "duration_ms": 1250,
   "result": {
-    "passed": 410,
+    "passed": 10,
     "failed": 0,
     "skipped": 0
   }
 }
 ```
 
-**Status Values:**
-- `running` - Command in progress
-- `success` - Command completed successfully
-- `failure` - Command completed with failures
-- `error` - Command execution error
+Status values:
 
-## Tools Menu
+- `running`
+- `success`
+- `failure`
+- `error`
 
-The package adds menu items under `Tools > Claude Bridge`:
+## Unity Menu
 
-- **Show Status** - Display current bridge status in console
-- **Cleanup Old Responses** - Delete response files older than 1 hour
-- **Reset Processing State** - Clear stuck processing state
+The package adds these items under `Tools > Codex Bridge`:
 
-## Using with Claude Code
+- `Show Status`
+- `Cleanup Old Responses`
+- `Reset Processing State`
 
-Once the skill is installed, simply ask Claude Code naturally:
+## Using Through Codex
 
-- "Run the Unity tests in EditMode"
-- "Check if there are any compilation errors"
-- "Show me the last 10 error logs from Unity"
-- "Refresh the Unity asset database"
+Once the skill is installed, Codex can invoke the bridge from natural prompts such as:
 
-See [skill/SKILL.md](../skill/SKILL.md) for complete documentation.
+- `Run the Unity tests in EditMode`
+- `Check whether Unity is compiling`
+- `Show the last 10 error logs from Unity`
+- `Refresh the asset database`
 
-## Complete Command Reference
+## Notes on Coexistence
 
-For detailed command specifications including all parameters, response formats, and error scenarios, see [skill/references/COMMANDS.md](../skill/references/COMMANDS.md).
+This fork intentionally does not reuse the original Claude bridge runtime directory. If both packages are installed in one Unity project:
+
+- Claude bridge uses `.unity-bridge/`
+- Codex Unity Bridge uses `.codex-unity-bridge/`
+
+That separation prevents both bridges from reading or deleting each other's command files.
+
+## More Detail
+
+- [Skill Reference](../skill/SKILL.md)
+- [Command Reference](../skill/references/COMMANDS.md)
+- [Architecture](ARCHITECTURE.md)

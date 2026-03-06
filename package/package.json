@@ -1,20 +1,20 @@
 {
-  "name": "com.mxr.claude-bridge",
-  "version": "0.2.2",
-  "displayName": "ManageXR Claude Unity Bridge",
-  "description": "File-based bridge enabling Claude Code to trigger Unity Editor operations (tests, compile, refresh) in a running editor instance.",
+  "name": "com.prodfact.codex-bridge",
+  "version": "0.3.0",
+  "displayName": "ProdFact Codex Unity Bridge",
+  "description": "File-based bridge enabling Codex to trigger Unity Editor operations in a running Unity Editor instance.",
   "unity": "2021.3",
-  "documentationUrl": "https://github.com/ManageXR/claude-unity-bridge",
+  "documentationUrl": "https://github.com/ProdFact/codex-unity-bridge",
   "dependencies": {},
   "keywords": [
-    "claude",
+    "codex",
     "ai",
+    "unity",
     "testing",
     "automation"
   ],
   "author": {
-      "name": "Mighty Immersion, Inc",
-      "email": "support@managexr.com",
-      "url": "https://www.managexr.com"
+      "name": "ProdFact",
+      "url": "https://github.com/ProdFact/codex-unity-bridge"
   }
 }

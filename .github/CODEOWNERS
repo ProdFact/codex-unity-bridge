@@ -1,12 +1,11 @@
 # Default owners for everything
-* @ManageXR/unity-external
+* @ProdFact
 
 # Unity package code
-/Editor/ @ManageXR/unity-external
-/Tests/ @ManageXR/unity-external
+/package/ @ProdFact
 
 # Python skill
-/skill/ @ManageXR/unity-external
+/skill/ @ProdFact
 
-# CI/CD
-/.github/ @ManageXR/unity-external
+# CI and repository metadata
+/.github/ @ProdFact

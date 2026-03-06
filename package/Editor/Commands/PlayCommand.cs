@@ -1,10 +1,10 @@
 using System;
 using System.Diagnostics;
-using MXR.ClaudeBridge.Models;
+using ProdFact.CodexBridge.Models;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-namespace MXR.ClaudeBridge.Commands {
+namespace ProdFact.CodexBridge.Commands {
     public class PlayCommand : ICommand {
         private readonly IEditorPlayMode _editor;
 
@@ -21,7 +21,7 @@ namespace MXR.ClaudeBridge.Commands {
                 stopwatch.Stop();
 
 #if DEBUG
-                Debug.Log($"[ClaudeBridge] Play mode toggled: isPlaying={willPlay}");
+                Debug.Log($"[CodexBridge] Play mode toggled: isPlaying={willPlay}");
 #endif
 
                 var response = CommandResponse.Success(request.id, request.action, stopwatch.ElapsedMilliseconds);
@@ -35,7 +35,7 @@ namespace MXR.ClaudeBridge.Commands {
             }
             catch (Exception e) {
                 stopwatch.Stop();
-                Debug.LogError($"[ClaudeBridge] Play mode toggle failed: {e.Message}");
+                Debug.LogError($"[CodexBridge] Play mode toggle failed: {e.Message}");
                 onComplete?.Invoke(CommandResponse.Error(request.id, request.action, e.Message));
             }
         }

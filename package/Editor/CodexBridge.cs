@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
-using MXR.ClaudeBridge.Commands;
-using MXR.ClaudeBridge.Models;
+using ProdFact.CodexBridge.Commands;
+using ProdFact.CodexBridge.Models;
 using UnityEditor;
 using UnityEngine;
 
-namespace MXR.ClaudeBridge {
+namespace ProdFact.CodexBridge {
     [InitializeOnLoad]
-    public static class ClaudeBridge {
+    public static class CodexBridge {
         private static readonly string CommandDir;
         private static readonly string CommandFilePath;
         private static readonly Dictionary<string, ICommand> Commands;
@@ -30,8 +30,8 @@ namespace MXR.ClaudeBridge {
             "get-console-logs"
         };
 
-        static ClaudeBridge() {
-            CommandDir = Path.Combine(Application.dataPath, "..", ".unity-bridge");
+        static CodexBridge() {
+            CommandDir = Path.Combine(Application.dataPath, "..", ".codex-unity-bridge");
             CommandFilePath = Path.Combine(CommandDir, "command.json");
 
             var playMode = new EditorPlayMode();
@@ -52,7 +52,7 @@ namespace MXR.ClaudeBridge {
             EditorApplication.update += PollForCommands;
 
 #if DEBUG
-            Debug.Log($"[ClaudeBridge] Initialized - Watching: {CommandDir}");
+            Debug.Log($"[CodexBridge] Initialized - Watching: {CommandDir}");
 #endif
         }
 
@@ -81,7 +81,7 @@ namespace MXR.ClaudeBridge {
             // Auto-recover from stuck processing state
             if (_isProcessingCommand) {
                 if ((DateTime.Now - _commandStartTime).TotalSeconds > COMMAND_TIMEOUT_SECONDS) {
-                    Debug.LogWarning($"[ClaudeBridge] Command {_currentCommandId} timed out after {COMMAND_TIMEOUT_SECONDS}s, resetting state");
+                    Debug.LogWarning($"[CodexBridge] Command {_currentCommandId} timed out after {COMMAND_TIMEOUT_SECONDS}s, resetting state");
                     ResetProcessingState();
                 } else {
                     // Bridge is busy - respond with error so client doesn't hang
@@ -107,7 +107,7 @@ namespace MXR.ClaudeBridge {
                 var request = JsonUtility.FromJson<CommandRequest>(json);
 
                 if (request != null && !string.IsNullOrEmpty(request.id)) {
-                    Debug.LogWarning($"[ClaudeBridge] Rejecting command {request.id} - bridge is busy processing {_currentCommandId}");
+                    Debug.LogWarning($"[CodexBridge] Rejecting command {request.id} - bridge is busy processing {_currentCommandId}");
                     WriteResponse(CommandResponse.Error(request.id, request.action ?? "unknown",
                         $"Bridge is busy processing another command ({_currentCommandId}). Try again later."));
                 }
@@ -115,7 +115,7 @@ namespace MXR.ClaudeBridge {
                 DeleteCommandFile();
             }
             catch (Exception e) {
-                Debug.LogError($"[ClaudeBridge] Error handling busy response: {e.Message}");
+                Debug.LogError($"[CodexBridge] Error handling busy response: {e.Message}");
                 DeleteCommandFile();
             }
         }
@@ -145,13 +145,13 @@ namespace MXR.ClaudeBridge {
                 // Mutating command during compilation — reject with informative error
                 DeleteCommandFile();
                 var state = EditorApplication.isCompiling ? "compiling" : "updating";
-                Debug.LogWarning($"[ClaudeBridge] Rejecting command {request.action} ({request.id}) - Unity is {state}");
+                Debug.LogWarning($"[CodexBridge] Rejecting command {request.action} ({request.id}) - Unity is {state}");
                 WriteResponse(CommandResponse.Error(request.id, request.action,
                     $"Unity Editor is currently {state}. Only read-only commands (get-status, get-console-logs) are available. Try again later."));
                 return true;
             }
             catch (Exception e) {
-                Debug.LogError($"[ClaudeBridge] Error peeking at command during compile: {e.Message}");
+                Debug.LogError($"[CodexBridge] Error peeking at command during compile: {e.Message}");
                 DeleteCommandFile();
                 return true;
             }
@@ -170,7 +170,7 @@ namespace MXR.ClaudeBridge {
                 request = JsonUtility.FromJson<CommandRequest>(json);
 
                 if (request == null || string.IsNullOrEmpty(request.id)) {
-                    Debug.LogError("[ClaudeBridge] Invalid command file - missing id");
+                    Debug.LogError("[CodexBridge] Invalid command file - missing id");
                     DeleteCommandFile();
                     return;
                 }
@@ -183,11 +183,11 @@ namespace MXR.ClaudeBridge {
                 _commandStartTime = DateTime.Now;
 
 #if DEBUG
-                Debug.Log($"[ClaudeBridge] Processing command: {request.action} (id: {request.id})");
+                Debug.Log($"[CodexBridge] Processing command: {request.action} (id: {request.id})");
 #endif
 
                 if (!Commands.TryGetValue(request.action, out var command)) {
-                    Debug.LogError($"[ClaudeBridge] Unknown action: {request.action}");
+                    Debug.LogError($"[CodexBridge] Unknown action: {request.action}");
                     WriteResponse(CommandResponse.Error(request.id, request.action, $"Unknown action: {request.action}"));
                     _isProcessingCommand = false;
                     return;
@@ -196,7 +196,7 @@ namespace MXR.ClaudeBridge {
                 command.Execute(request, OnProgress, OnComplete);
             }
             catch (Exception e) {
-                Debug.LogError($"[ClaudeBridge] Error processing command: {e.Message}");
+                Debug.LogError($"[CodexBridge] Error processing command: {e.Message}");
                 DeleteCommandFile();
 
                 if (request != null) {
@@ -225,7 +225,7 @@ namespace MXR.ClaudeBridge {
             try {
                 // Security: Validate response ID to prevent path traversal attacks
                 if (string.IsNullOrEmpty(response.id) || !ValidIdPattern.IsMatch(response.id)) {
-                    Debug.LogError($"[ClaudeBridge] Invalid response ID format: {response.id}");
+                    Debug.LogError($"[CodexBridge] Invalid response ID format: {response.id}");
                     return;
                 }
 
@@ -253,7 +253,7 @@ namespace MXR.ClaudeBridge {
                 File.Move(tempPath, responsePath);
             }
             catch (Exception e) {
-                Debug.LogError($"[ClaudeBridge] Error writing response: {e.Message}");
+                Debug.LogError($"[CodexBridge] Error writing response: {e.Message}");
             }
         }
 
@@ -264,12 +264,12 @@ namespace MXR.ClaudeBridge {
                 }
             }
             catch (Exception e) {
-                Debug.LogError($"[ClaudeBridge] Error deleting command file: {e.Message}");
+                Debug.LogError($"[CodexBridge] Error deleting command file: {e.Message}");
             }
         }
 
         // Cleanup utility - can be called from menu
-        [MenuItem("Tools/Claude Bridge/Cleanup Old Responses")]
+        [MenuItem("Tools/Codex Bridge/Cleanup Old Responses")]
         private static void CleanupOldResponses() {
             if (!Directory.Exists(CommandDir)) return;
 
@@ -281,7 +281,7 @@ namespace MXR.ClaudeBridge {
                 if (info.LastWriteTime < cutoff) {
                     try {
                         File.Delete(file);
-                        Debug.Log($"[ClaudeBridge] Cleaned up: {Path.GetFileName(file)}");
+                        Debug.Log($"[CodexBridge] Cleaned up: {Path.GetFileName(file)}");
                     }
                     catch {
                         // Ignore errors during cleanup
@@ -290,19 +290,19 @@ namespace MXR.ClaudeBridge {
             }
         }
 
-        [MenuItem("Tools/Claude Bridge/Reset Processing State")]
+        [MenuItem("Tools/Codex Bridge/Reset Processing State")]
         private static void ResetProcessingStateMenu() {
             if (_isProcessingCommand) {
-                Debug.Log($"[ClaudeBridge] Manually resetting processing state (was processing: {_currentCommandId})");
+                Debug.Log($"[CodexBridge] Manually resetting processing state (was processing: {_currentCommandId})");
                 ResetProcessingState();
             } else {
-                Debug.Log("[ClaudeBridge] No command is currently being processed");
+                Debug.Log("[CodexBridge] No command is currently being processed");
             }
         }
 
-        [MenuItem("Tools/Claude Bridge/Show Status")]
+        [MenuItem("Tools/Codex Bridge/Show Status")]
         private static void ShowStatus() {
-            Debug.Log($"[ClaudeBridge] Status:");
+            Debug.Log($"[CodexBridge] Status:");
             Debug.Log($"  Command directory: {CommandDir}");
             Debug.Log($"  Is processing: {_isProcessingCommand}");
             Debug.Log($"  Current command ID: {_currentCommandId ?? "none"}");

@@ -1,9 +1,9 @@
 using Moq;
-using MXR.ClaudeBridge.Commands;
-using MXR.ClaudeBridge.Models;
+using ProdFact.CodexBridge.Commands;
+using ProdFact.CodexBridge.Models;
 using NUnit.Framework;
 
-namespace MXR.ClaudeBridge.Tests.Commands {
+namespace ProdFact.CodexBridge.Tests.Commands {
     /// <summary>
     /// Tests for PauseCommand using Moq to mock IEditorPlayMode.
     /// Focus: Precondition check (must be playing), toggle behavior, response construction.

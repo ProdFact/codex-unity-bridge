@@ -2,14 +2,18 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in claude-unity-bridge, please report it responsibly.
+Do not open public GitHub issues for security problems.
 
-**Do NOT open a public GitHub issue for security vulnerabilities.**
+If you discover a vulnerability in Codex Unity Bridge, report it privately through one of these channels:
 
-Instead, please email us at: **security@managexr.com**
+- a GitHub Security Advisory on this repository, if enabled
+- a direct private contact to the repository maintainers
 
-We will respond within 48 hours and work with you to understand and address the issue.
+Include:
 
-## Security Policy
+- affected version
+- reproduction steps
+- impact assessment
+- any suggested mitigation
 
-For more information about ManageXR's security practices, see our [Security Policy](https://www.managexr.com/legal/security-policy).
+We will review reports as quickly as practical and coordinate disclosure once a fix is available.
