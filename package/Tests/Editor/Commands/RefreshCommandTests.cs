@@ -1,9 +1,9 @@
-using MXR.ClaudeBridge.Commands;
-using MXR.ClaudeBridge.Models;
+using ProdFact.CodexBridge.Commands;
+using ProdFact.CodexBridge.Models;
 using NUnit.Framework;
 using UnityEditor;
 
-namespace MXR.ClaudeBridge.Tests.Commands {
+namespace ProdFact.CodexBridge.Tests.Commands {
     /// <summary>
     /// Tests for RefreshCommand.
     /// Focus: Tests REAL behavior (progress reporting, error handling, duration tracking)

@@ -1,6 +1,6 @@
 using System;
 
-namespace MXR.ClaudeBridge.Models {
+namespace ProdFact.CodexBridge.Models {
     [Serializable]
     public class CommandRequest {
         public string id;

@@ -88,7 +88,7 @@ For manual testing with a real Unity instance:
 
 ### 1. Start Unity
 
-Open Unity Editor with a project that has the Claude Unity Bridge package installed.
+Open Unity Editor with a project that has the Codex Unity Bridge package installed.
 
 ### 2. Run Commands
 
@@ -96,34 +96,34 @@ Open Unity Editor with a project that has the Claude Unity Bridge package instal
 cd skill
 
 # Check editor status
-python3 scripts/cli.py get-status
+python3 src/codex_unity_bridge/cli.py get-status
 
 # Trigger compilation
-python3 scripts/cli.py compile
+python3 src/codex_unity_bridge/cli.py compile
 
 # Run tests
-python3 scripts/cli.py run-tests --mode EditMode
+python3 src/codex_unity_bridge/cli.py run-tests --mode EditMode
 
 # Get console logs
-python3 scripts/cli.py get-console-logs --limit 10 --filter Error
+python3 src/codex_unity_bridge/cli.py get-console-logs --limit 10 --filter Error
 
 # Refresh assets
-python3 scripts/cli.py refresh
+python3 src/codex_unity_bridge/cli.py refresh
 ```
 
 ### 3. Test Error Scenarios
 
 ```bash
 # Close Unity to test "Unity not running" error
-python3 scripts/cli.py get-status
+python3 src/codex_unity_bridge/cli.py get-status
 # Should error: "Unity Editor not detected"
 
 # Test timeout
-python3 scripts/cli.py get-status --timeout 2
+python3 src/codex_unity_bridge/cli.py get-status --timeout 2
 # If Unity is slow to respond, will timeout
 
 # Test verbose mode
-python3 scripts/cli.py compile --verbose
+python3 src/codex_unity_bridge/cli.py compile --verbose
 # Shows detailed execution progress
 ```
 

@@ -19,5 +19,6 @@ ProjectSettings/*.meta
 !Packages/
 !Packages/manifest.json
 
-# .unity-bridge/ is created at runtime by Unity Bridge - always ignore
+# Bridge runtime directories are created at runtime - always ignore
 .unity-bridge/
+.codex-unity-bridge/

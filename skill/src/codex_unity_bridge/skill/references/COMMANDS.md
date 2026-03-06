@@ -9,6 +9,9 @@ Complete specification for all Unity Bridge commands, including parameters, resp
 - [refresh](#refresh) - Refresh asset database
 - [get-status](#get-status) - Get editor status
 - [get-console-logs](#get-console-logs) - Retrieve console logs
+- [play](#play) - Toggle Play Mode
+- [pause](#pause) - Toggle pause in Play Mode
+- [step](#step) - Step one frame in Play Mode
 
 ---
 
@@ -19,7 +22,7 @@ Execute Unity tests in EditMode or PlayMode.
 ### Usage
 
 ```bash
-unity-bridge run-tests [options]
+codex-unity-bridge run-tests [options]
 ```
 
 ### Parameters
@@ -41,7 +44,7 @@ unity-bridge run-tests [options]
 - Filter by test name or namespace
 - Examples:
   - `"MyTests"` - All tests containing "MyTests"
-  - `"MXR.Tests.Auth"` - All tests in the Auth namespace
+  - `"Example.Tests.Auth"` - All tests in the Auth namespace
   - `"LoginTest;LogoutTest"` - Multiple filters (semicolon-separated)
 - Case-sensitive
 - Matches test names using Unity's test filter syntax
@@ -77,11 +80,11 @@ unity-bridge run-tests [options]
     "skipped": 0,
     "failures": [
       {
-        "name": "MXR.Tests.AuthTests.LoginWithInvalidCredentials",
+        "name": "Example.Tests.AuthTests.LoginWithInvalidCredentials",
         "message": "Expected: success\nActual: failure\nat Assets/Tests/AuthTests.cs:45"
       },
       {
-        "name": "MXR.Tests.NetworkTests.TimeoutHandling",
+        "name": "Example.Tests.NetworkTests.TimeoutHandling",
         "message": "NullReferenceException: Object reference not set\nat Assets/Tests/NetworkTests.cs:123"
       }
     ]
@@ -101,7 +104,7 @@ During execution, you may see intermediate `status: "running"` responses with pr
   "progress": {
     "current": 150,
     "total": 410,
-    "currentTest": "MXR.Tests.Player.MovementTest"
+    "currentTest": "Example.Tests.Player.MovementTest"
   },
   "failures": []
 }
@@ -118,11 +121,11 @@ The CLI formats the output for readability:
 Duration: 3.50s
 
 Failed Tests:
-  - MXR.Tests.AuthTests.LoginWithInvalidCredentials
+  - Example.Tests.AuthTests.LoginWithInvalidCredentials
     Expected: success
     Actual: failure
     at Assets/Tests/AuthTests.cs:45
-  - MXR.Tests.NetworkTests.TimeoutHandling
+  - Example.Tests.NetworkTests.TimeoutHandling
     NullReferenceException: Object reference not set
     at Assets/Tests/NetworkTests.cs:123
 ```
@@ -177,19 +180,19 @@ Failed Tests:
 
 ```bash
 # Run all EditMode tests (fast)
-unity-bridge run-tests --mode EditMode
+codex-unity-bridge run-tests --mode EditMode
 
 # Run specific test suite
-unity-bridge run-tests --filter "MXR.Tests.Auth"
+codex-unity-bridge run-tests --filter "Example.Tests.Auth"
 
 # Run multiple test suites
-unity-bridge run-tests --filter "AuthTests;NetworkTests"
+codex-unity-bridge run-tests --filter "AuthTests;NetworkTests"
 
 # Run PlayMode tests with extended timeout
-unity-bridge run-tests --mode PlayMode --timeout 60
+codex-unity-bridge run-tests --mode PlayMode --timeout 60
 
 # Run all tests
-unity-bridge run-tests
+codex-unity-bridge run-tests
 ```
 
 ---
@@ -201,7 +204,7 @@ Trigger Unity script compilation and wait for completion.
 ### Usage
 
 ```bash
-unity-bridge compile [options]
+codex-unity-bridge compile [options]
 ```
 
 ### Parameters
@@ -288,13 +291,13 @@ The command will wait for compilation to complete.
 
 ```bash
 # Basic compilation
-unity-bridge compile
+codex-unity-bridge compile
 
 # With extended timeout for large projects
-unity-bridge compile --timeout 60
+codex-unity-bridge compile --timeout 60
 
 # Cleanup old responses first
-unity-bridge compile --cleanup
+codex-unity-bridge compile --cleanup
 ```
 
 ---
@@ -306,7 +309,7 @@ Force Unity to refresh the asset database, reimporting changed assets.
 ### Usage
 
 ```bash
-unity-bridge refresh [options]
+codex-unity-bridge refresh [options]
 ```
 
 ### Parameters
@@ -388,13 +391,13 @@ Unity will refresh but may report import errors in the console. The command will
 
 ```bash
 # Basic refresh
-unity-bridge refresh
+codex-unity-bridge refresh
 
 # After git operations (pulling changes)
-git pull && unity-bridge refresh
+git pull && codex-unity-bridge refresh
 
 # With extended timeout for large projects
-unity-bridge refresh --timeout 60
+codex-unity-bridge refresh --timeout 60
 ```
 
 ---
@@ -406,7 +409,7 @@ Get current Unity Editor state, including compilation status, play mode, and upd
 ### Usage
 
 ```bash
-unity-bridge get-status
+codex-unity-bridge get-status
 ```
 
 ### Parameters
@@ -496,7 +499,7 @@ Check status before:
 
 ```bash
 # Check current status
-unity-bridge get-status
+codex-unity-bridge get-status
 
 # Wait for compilation to finish (pseudo-code workflow)
 while status.isCompiling:
@@ -514,7 +517,7 @@ Retrieve Unity console logs with filtering options.
 ### Usage
 
 ```bash
-unity-bridge get-console-logs [options]
+codex-unity-bridge get-console-logs [options]
 ```
 
 ### Parameters
@@ -638,20 +641,275 @@ No console logs found
 
 ```bash
 # Get last 20 logs
-unity-bridge get-console-logs --limit 20
+codex-unity-bridge get-console-logs --limit 20
 
 # Get only errors
-unity-bridge get-console-logs --filter Error
+codex-unity-bridge get-console-logs --filter Error
 
 # Get only warnings
-unity-bridge get-console-logs --filter Warning
+codex-unity-bridge get-console-logs --filter Warning
 
 # Get last 5 logs of all types
-unity-bridge get-console-logs --limit 5
+codex-unity-bridge get-console-logs --limit 5
 
 # Check for errors after compilation
-unity-bridge compile
-unity-bridge get-console-logs --filter Error --limit 10
+codex-unity-bridge compile
+codex-unity-bridge get-console-logs --filter Error --limit 10
+```
+
+---
+
+## play
+
+Toggle Unity Editor Play Mode. If not playing, enters Play Mode; if playing, exits Play Mode.
+
+### Usage
+
+```bash
+codex-unity-bridge play [options]
+```
+
+### Parameters
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `--timeout` | int | No | 30 | Command timeout in seconds |
+
+### Response Format
+
+**Success:**
+```json
+{
+  "id": "uuid",
+  "status": "success",
+  "action": "play",
+  "duration_ms": 10,
+  "editorStatus": {
+    "isCompiling": false,
+    "isUpdating": false,
+    "isPlaying": true,
+    "isPaused": false
+  }
+}
+```
+
+### Formatted Output
+
+**Entering Play Mode:**
+```
+✓ play completed
+Play Mode: ▶ Playing
+Duration: 0.01s
+```
+
+**Exiting Play Mode:**
+```
+✓ play completed
+Play Mode: ⏹ Stopped
+Duration: 0.01s
+```
+
+### Error Scenarios
+
+**Blocked during compilation:**
+```json
+{
+  "id": "uuid",
+  "status": "error",
+  "action": "play",
+  "error": "Unity Editor is currently compiling. Only read-only commands (get-status, get-console-logs) are available. Try again later."
+}
+```
+
+### Notes
+
+- **Toggle behavior:** Acts like the Play button in Unity — toggles between playing and editing
+- **Blocked during compilation:** Cannot enter/exit Play Mode while scripts are compiling
+- **Response includes editorStatus:** Always check the returned `editorStatus` to confirm the resulting state
+- **Domain reload:** Entering/exiting Play Mode may trigger a domain reload, which takes time
+
+### Examples
+
+```bash
+# Enter Play Mode
+codex-unity-bridge play
+
+# Check state after toggling
+codex-unity-bridge get-status
+
+# Exit Play Mode (call again)
+codex-unity-bridge play
+```
+
+---
+
+## pause
+
+Toggle the pause state while in Play Mode. If playing, pauses; if paused, unpauses.
+
+### Usage
+
+```bash
+codex-unity-bridge pause [options]
+```
+
+### Parameters
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `--timeout` | int | No | 30 | Command timeout in seconds |
+
+### Response Format
+
+**Success:**
+```json
+{
+  "id": "uuid",
+  "status": "success",
+  "action": "pause",
+  "duration_ms": 5,
+  "editorStatus": {
+    "isCompiling": false,
+    "isUpdating": false,
+    "isPlaying": true,
+    "isPaused": true
+  }
+}
+```
+
+### Formatted Output
+
+**Pausing:**
+```
+✓ pause completed
+Play Mode: ⏸ Paused
+Duration: 0.01s
+```
+
+**Unpausing:**
+```
+✓ pause completed
+Play Mode: ▶ Playing
+Duration: 0.01s
+```
+
+### Error Scenarios
+
+**Not in Play Mode:**
+```json
+{
+  "id": "uuid",
+  "status": "error",
+  "action": "pause",
+  "error": "Cannot pause: Unity Editor is not in Play Mode. Use 'play' to enter Play Mode first."
+}
+```
+
+Formatted as:
+```
+✗ Error: Cannot pause: Unity Editor is not in Play Mode. Use 'play' to enter Play Mode first.
+```
+
+### Notes
+
+- **Requires Play Mode:** Returns error if not currently in Play Mode
+- **Toggle behavior:** Like the Pause button in Unity
+- **Inspection:** While paused, you can inspect GameObjects and variables in the editor
+
+### Examples
+
+```bash
+# Enter Play Mode, then pause
+codex-unity-bridge play
+codex-unity-bridge pause
+
+# Unpause
+codex-unity-bridge pause
+
+# Check current state
+codex-unity-bridge get-status
+```
+
+---
+
+## step
+
+Step one frame forward in Play Mode. If not paused, Unity will pause first then step.
+
+### Usage
+
+```bash
+codex-unity-bridge step [options]
+```
+
+### Parameters
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `--timeout` | int | No | 30 | Command timeout in seconds |
+
+### Response Format
+
+**Success:**
+```json
+{
+  "id": "uuid",
+  "status": "success",
+  "action": "step",
+  "duration_ms": 20,
+  "editorStatus": {
+    "isCompiling": false,
+    "isUpdating": false,
+    "isPlaying": true,
+    "isPaused": true
+  }
+}
+```
+
+### Formatted Output
+
+```
+✓ step completed
+Play Mode: ⏸ Paused
+Duration: 0.02s
+```
+
+### Error Scenarios
+
+**Not in Play Mode:**
+```json
+{
+  "id": "uuid",
+  "status": "error",
+  "action": "step",
+  "error": "Cannot step: Unity Editor is not in Play Mode. Use 'play' to enter Play Mode first."
+}
+```
+
+Formatted as:
+```
+✗ Error: Cannot step: Unity Editor is not in Play Mode. Use 'play' to enter Play Mode first.
+```
+
+### Notes
+
+- **Requires Play Mode:** Returns error if not currently in Play Mode
+- **Auto-pause:** If Unity is playing (not paused), stepping will pause first then advance one frame
+- **Frame-by-frame debugging:** Useful for inspecting state changes one frame at a time
+- **Stays paused:** After stepping, the editor remains paused
+
+### Examples
+
+```bash
+# Enter Play Mode, pause, then step through frames
+codex-unity-bridge play
+codex-unity-bridge pause
+codex-unity-bridge step
+codex-unity-bridge step
+codex-unity-bridge step
+
+# Check state between steps
+codex-unity-bridge get-status
 ```
 
 ---
@@ -662,11 +920,11 @@ unity-bridge get-console-logs --filter Error --limit 10
 
 ```bash
 # Check if compiling
-status=$(unity-bridge get-status)
+status=$(codex-unity-bridge get-status)
 
 # If ready, run tests
 if [[ $status == *"✓ Ready"* ]]; then
-    unity-bridge run-tests
+    codex-unity-bridge run-tests
 else
     echo "Waiting for compilation..."
 fi
@@ -676,11 +934,11 @@ fi
 
 ```bash
 # Run tests
-unity-bridge run-tests
+codex-unity-bridge run-tests
 
 # If failed (exit code 1), get error logs
 if [ $? -ne 0 ]; then
-    unity-bridge get-console-logs --filter Error --limit 10
+    codex-unity-bridge get-console-logs --filter Error --limit 10
 fi
 ```
 
@@ -688,16 +946,16 @@ fi
 
 ```bash
 # 1. Check status
-unity-bridge get-status
+codex-unity-bridge get-status
 
 # 2. Compile
-unity-bridge compile
+codex-unity-bridge compile
 
 # 3. Run tests
-unity-bridge run-tests
+codex-unity-bridge run-tests
 
 # 4. Check for errors
-unity-bridge get-console-logs --filter Error
+codex-unity-bridge get-console-logs --filter Error
 ```
 
 ### After Git Pull Workflow
@@ -707,13 +965,13 @@ unity-bridge get-console-logs --filter Error
 git pull
 
 # Refresh assets
-unity-bridge refresh
+codex-unity-bridge refresh
 
 # Wait for compilation
 # (Unity will auto-compile after refresh)
 
 # Run tests
-unity-bridge run-tests --mode EditMode
+codex-unity-bridge run-tests --mode EditMode
 ```
 
 ---
@@ -734,7 +992,7 @@ All commands return standard exit codes for shell integration:
 #!/bin/bash
 
 # Run tests and check exit code
-unity-bridge run-tests --mode EditMode
+codex-unity-bridge run-tests --mode EditMode
 
 case $? in
     0)
@@ -807,7 +1065,7 @@ If commands frequently timeout:
 **"Unity Editor not detected"**
 - Unity is not running
 - Unity project is not open
-- `.unity-bridge/` directory doesn't exist (package not installed)
+- `.codex-unity-bridge/` directory doesn't exist (package not installed)
 
 **Solution:** Open Unity with your project and ensure package is installed.
 
@@ -849,7 +1107,7 @@ If commands frequently timeout:
 ### Linux
 - File paths use forward slashes
 - Case-sensitive file systems
-- May need to adjust file permissions on `.unity-bridge/` directory
+- May need to adjust file permissions on `.codex-unity-bridge/` directory
 
 ---
 

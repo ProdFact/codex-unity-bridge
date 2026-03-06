@@ -25,6 +25,7 @@ htmlcov/
 
 # Bridge runtime directory
 .unity-bridge/
+.codex-unity-bridge/
 
 # Secrets and environment files
 .env

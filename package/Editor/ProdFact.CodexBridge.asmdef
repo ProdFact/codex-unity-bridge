@@ -1,6 +1,6 @@
 {
-    "name": "MXR.ClaudeBridge",
-    "rootNamespace": "MXR.ClaudeBridge",
+    "name": "ProdFact.CodexBridge",
+    "rootNamespace": "ProdFact.CodexBridge",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
