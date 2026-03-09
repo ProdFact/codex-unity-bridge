@@ -79,7 +79,7 @@ Write-Host ""
 Write-Host "Next steps:" -ForegroundColor Cyan
 Write-Host "  1. Add the Unity package to your project:"
 Write-Host "     Window > Package Manager > + > Add package from git URL..."
-Write-Host "     https://github.com/ProdFact/codex-unity-bridge.git?path=package"
+Write-Host "     https://github.com/ProdFact/codex-unity-bridge.git?path=/package#v0.3.0"
 Write-Host ""
 Write-Host "  2. Open Codex in your Unity project directory"
 Write-Host ""

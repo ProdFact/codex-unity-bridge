@@ -2155,6 +2155,32 @@ class TestSkillManagement:
         assert "doesn't appear to be a skill installation" in captured.err
 
 
+class TestInstallerScripts:
+    """Test release-facing installer scripts stay aligned with the package version."""
+
+    @staticmethod
+    def _repo_root() -> Path:
+        return Path(__file__).resolve().parents[2]
+
+    @classmethod
+    def _stable_unity_package_url(cls) -> str:
+        package_manifest = cls._repo_root() / "package" / "package.json"
+        version = json.loads(package_manifest.read_text())["version"]
+        return f"https://github.com/ProdFact/codex-unity-bridge.git?path=/package#v{version}"
+
+    def test_shell_installer_points_to_tagged_unity_package(self):
+        installer = (self._repo_root() / "install.sh").read_text()
+
+        assert self._stable_unity_package_url() in installer
+        assert "https://github.com/ProdFact/codex-unity-bridge.git?path=package" not in installer
+
+    def test_powershell_installer_points_to_tagged_unity_package(self):
+        installer = (self._repo_root() / "install.ps1").read_text()
+
+        assert self._stable_unity_package_url() in installer
+        assert "https://github.com/ProdFact/codex-unity-bridge.git?path=package" not in installer
+
+
 class TestUUIDValidation:
     """Test UUID validation for command IDs"""
 

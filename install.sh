@@ -59,7 +59,7 @@ echo
 echo "Next steps:"
 echo "  1. Add the Unity package to your project:"
 echo "     Window > Package Manager > + > Add package from git URL..."
-echo "     https://github.com/ProdFact/codex-unity-bridge.git?path=package"
+echo "     https://github.com/ProdFact/codex-unity-bridge.git?path=/package#v0.3.0"
 echo
 echo "  2. Open Codex in your Unity project directory"
 echo
