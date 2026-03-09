@@ -188,6 +188,10 @@ When modifying `cli.py`:
    - All must call `onComplete` exactly once
    - All should call `onProgress` for long operations
 
+7. **NEVER create issues, PRs, or comments in external repos without explicit approval**
+   - `origin` is the canonical repo for this project
+   - Follow-up work should be documented locally unless the user explicitly asks you to act in another repository
+
 ### Always Do These Things
 
 1. **ALWAYS run pytest before committing Python changes**
@@ -528,7 +532,7 @@ The Unity package now has comprehensive test coverage:
 
 **Remaining Phases:**
 - Phase 5: CodexBridge dispatcher with file system mocking
-- Phase 6: CI/CD integration (requires Unity license strategy discussion)
+- Phase 6: CI/CD integration (currently deferred due to Unity licensing/TOS concerns)
 
 **Testing Philosophy:**
 - Test REAL behavior: state transitions, error handling, response construction
@@ -538,7 +542,8 @@ The Unity package now has comprehensive test coverage:
 
 **Current Status:**
 - Tests run locally in Unity Editor (Window > General > Test Runner)
-- CI/CD deferred until licensing strategy determined
+- CI/CD for Unity batch mode is not planned right now. The current understanding is that compliant CI execution would require a paid Unity license, which this repo does not justify today.
+- Manual Unity validation remains the expected path unless a compliant, low-cost automation option is identified.
 - Goal: Match Python suite quality (22 tests, 95% coverage)
 
 ### Additional Improvements
