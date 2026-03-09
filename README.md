@@ -53,10 +53,18 @@ irm https://raw.githubusercontent.com/ProdFact/codex-unity-bridge/main/install.p
 
 ### 2. Add the Unity package
 
-In Unity, open `Window > Package Manager > + > Add package from git URL...` and use:
+In Unity, open `Window > Package Manager > + > Add package from git URL...`.
+
+Stable release:
 
 ```text
-https://github.com/ProdFact/codex-unity-bridge.git?path=package
+https://github.com/ProdFact/codex-unity-bridge.git?path=/package#v0.3.0
+```
+
+Latest `main`:
+
+```text
+https://github.com/ProdFact/codex-unity-bridge.git?path=/package
 ```
 
 ### 3. Use it

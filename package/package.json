@@ -5,6 +5,8 @@
   "description": "File-based bridge enabling Codex to trigger Unity Editor operations in a running Unity Editor instance.",
   "unity": "2021.3",
   "documentationUrl": "https://github.com/ProdFact/codex-unity-bridge",
+  "changelogUrl": "https://github.com/ProdFact/codex-unity-bridge/blob/main/package/CHANGELOG.md",
+  "licensesUrl": "https://github.com/ProdFact/codex-unity-bridge/blob/main/LICENSE",
   "dependencies": {},
   "keywords": [
     "codex",

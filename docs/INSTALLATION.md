@@ -44,10 +44,18 @@ codex-unity-bridge health-check
 
 ### Git URL
 
-In Unity, open `Window > Package Manager > + > Add package from git URL...` and enter:
+In Unity, open `Window > Package Manager > + > Add package from git URL...`.
+
+Recommended stable release:
 
 ```text
-https://github.com/ProdFact/codex-unity-bridge.git?path=package
+https://github.com/ProdFact/codex-unity-bridge.git?path=/package#v0.3.0
+```
+
+Latest `main`:
+
+```text
+https://github.com/ProdFact/codex-unity-bridge.git?path=/package
 ```
 
 ### `manifest.json`
@@ -55,7 +63,7 @@ https://github.com/ProdFact/codex-unity-bridge.git?path=package
 ```json
 {
   "dependencies": {
-    "com.prodfact.codex-bridge": "https://github.com/ProdFact/codex-unity-bridge.git?path=package"
+    "com.prodfact.codex-bridge": "https://github.com/ProdFact/codex-unity-bridge.git?path=/package#v0.3.0"
   }
 }
 ```
